@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Aplicacion escolar para registrar y reducir los retardos a la hora de entrada.">
+  <title>Puntualidad Escolar</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="encabezado">
+    <div class="contenedor">
+      <p class="etiqueta">PROYECTO PROGRAMACION</p>
+      <h1>Puntualidad Escolar Cecytem Metepec 1</h1>
+      <p class="subtitulo"></p>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <section class="introduccion tarjeta">
+      <h2>¿Que problema queremos resolver?</h2>
+      <p>El retardo de los alumnos a la hora de entrada puede ocasionar que pierdan explicaciones, interrumpan las clases y tengan dificultades para cumplir con sus actividades.</p>
+    </section>
+
+    <section class="estadisticas" aria-label="Resumen de retardos">
+      <article class="dato tarjeta">
+        <span class="dato-icono"></span>
+        <p class="dato-titulo">Retardos registrados</p>
+        <strong id="totalRetardos">0</strong>
+      </article>
+      <article class="dato tarjeta">
+        <span class="dato-icono"></span>
+        <p class="dato-titulo">Minutos acumulados</p>
+        <strong id="totalMinutos">0</strong>
+      </article>
+      <article class="dato tarjeta">
+        <span class="dato-icono"></span>
+        <p class="dato-titulo">Grupos registrados</p>
+        <strong id="totalGrupos">0</strong>
+      </article>
+    </section>
+
+    <section class="dos-columnas">
+      <section class="tarjeta">
+        <h2>Registrar un retardo</h2>
+        <p class="ayuda">Completa los datos del alumno.</p>
+        <form id="formularioRetardo">
+          <label for="nombre">Nombre del alumno</label>
+          <input id="nombre" name="nombre" type="text" maxlength="60" placeholder="nombre" required>
+
+          <label for="grupo">Grupo</label>
+          <input id="grupo" name="grupo" type="text" maxlength="15" placeholder="grupo" required>
+
+          <label for="minutos">Minutos de retardo</label>
+          <input id="minutos" name="minutos" type="number" min="1" max="300" placeholder="0" required>
+
+          <label for="motivo">Motivo (opcional)</label>
+          <select id="motivo" name="motivo">
+            <option value="Transporte">Problemas de transporte</option>
+            <option value="Despertar tarde">Se desperto tarde</option>
+            <option value="Trafico">Trafico</option>
+            <option value="Otro">Otro motivo</option>
+          </select>
+
+          <button class="boton principal" type="submit">Guardar retardo</button>
+          <p id="mensaje" class="mensaje" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="tarjeta consejos">
+        <h2>Consejo de puntualidad</h2>
+        <div class="consejo-caja">
+          <span class="bombilla"></span>
+          <p id="textoConsejo">Prepara tu mochila y uniforme desde la noche anterior para ahorrar tiempo por la manana.</p>
+        </div>
+        <button id="nuevoConsejo" class="boton secundario" type="button">Ver otro consejo</button>
+        <h3>¿Por que es importante llegar a tiempo?</h3>
+        <ul>
+          <li>Aprovechas todas tus clases.</li>
+          <li>Evitas interrumpir las actividades.</li>
+          <li>Desarrollas responsabilidad.</li>
+          <li>Mejoras tus habitos de organizacion.</li>
+        </ul>
+      </section>
+    </section>
+
+    <section class="tarjeta registros">
+      <div class="encabezado-registros">
+        <div>
+          <h2>Registro de alumnos</h2>
+          <p class="ayuda">Puedes buscar por nombre o grupo.</p>
+        </div>
+        <input id="busqueda" class="busqueda" type="search" placeholder="Buscar alumno o grupo..." aria-label="Buscar alumno o grupo">
+      </div>
+      <div class="tabla-contenedor">
+        <table>
+          <thead>
+            <tr>
+              <th>Alumno</th>
+              <th>Grupo</th>
+              <th>Minutos</th>
+              <th>Motivo</th>
+              <th>Fecha</th>
+              <th>Accion</th>
+            </tr>
+          </thead>
+          <tbody id="listaRegistros">
+            <tr><td colspan="6" class="vacio">Todavia no hay retardos registrados.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="nota"></p>
+    </section>
+  </main>
+
+  <footer>
+    <p></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
